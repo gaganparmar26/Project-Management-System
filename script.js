@@ -6,10 +6,9 @@
    JsonPowerDB Configuration
 ===================================== */
 
-// Apna active connection token yahan locally enter karo.
-// Is file ko GitHub par token ke saath upload mat karna.
-
-
+// Token ko ignored config.local.js file se read kiya jata hai.
+// Real token kabhi is file ya GitHub repository mein add na karein.
+const JPDB_TOKEN = window.JPDB_TOKEN || "";
 
 const DB_NAME = "COLLEGE-DB";
 const REL_NAME = "PROJECT-TABLE";
@@ -76,7 +75,7 @@ function checkConfiguration() {
         JPDB_TOKEN === "YOUR_CONNECTION_TOKEN"
     ) {
         showMessage(
-            "Please configure your JsonPowerDB connection token in script.js.",
+            "JPDB token missing. Create config.local.js from config.local.example.js and add your authorized token locally.",
             "error"
         );
         return false;
@@ -84,8 +83,8 @@ function checkConfiguration() {
 
     if (
         typeof createPUTRequest !== "function" ||
-        typeof createGET_BY_KEYRequest !== "function" ||
-        typeof createUPDATERecordRequest !== "function" ||
+        typeof createFIND_ALL_RECORDSRequest !== "function" ||
+        typeof createGETALLRecordRequest !== "function" ||
         typeof executeCommandAtGivenBaseUrl !== "function"
     ) {
         showMessage(
