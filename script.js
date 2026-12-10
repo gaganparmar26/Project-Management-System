@@ -9,7 +9,7 @@
 // Apna active connection token yahan locally enter karo.
 // Is file ko GitHub par token ke saath upload mat karna.
 
-const JPDB_TOKEN = "90933349|-31949157532368500|90902660";
+
 
 const DB_NAME = "COLLEGE-DB";
 const REL_NAME = "PROJECT-TABLE";
